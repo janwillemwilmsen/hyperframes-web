@@ -1,0 +1,3 @@
+One open follow-up I didn't tackle
+
+If a beat's narration phrase has no pause around it (e.g. the storyboard has 6 beats but the transcript has only 4 obvious pause boundaries), the heuristic pads by splitting the last chunk in half to keep slot count consistent — but the second half will have empty transcriptText. That's acceptable for preview-and-edit but worth noting; if it happens often, a smarter fallback (proportional re-scaling against original beat durations) would be the next iteration.

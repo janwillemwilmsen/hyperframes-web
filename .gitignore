@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+
+# user content — projects live here, ship via Docker volume instead
+videos/
+
+# build artifacts and OS noise
+*.log
+.DS_Store
+Thumbs.db

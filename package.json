@@ -1,0 +1,52 @@
+{
+  "name": "hyperframes-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-contained web app that drives the HyperFrames website-to-video pipeline.",
+  "scripts": {
+    "dev": "concurrently -k --raw -n server,web -c blue,magenta \"tsx watch server/index.ts\" \"vite\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "build": "npm run build:web && npm run build:server",
+    "build:web": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "start": "node dist/server/index.js",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.web.json --noEmit"
+  },
+  "dependencies": {
+    "@codemirror/lang-html": "^6.4.11",
+    "@google/genai": "^0.7.0",
+    "@hono/node-server": "^1.13.7",
+    "@uiw/react-codemirror": "^4.25.9",
+    "@xterm/addon-fit": "^0.11.0",
+    "dotenv": "^16.4.7",
+    "execa": "^9.5.2",
+    "hono": "^4.6.13",
+    "marked": "^18.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "ws": "^8.20.0",
+    "xterm": "^5.3.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.19",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

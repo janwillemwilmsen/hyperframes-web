@@ -1,0 +1,30 @@
+# Build output and node modules — rebuilt inside the image.
+node_modules
+dist
+**/*.log
+
+# User content — bind-mounted from the host, never copy it into the image.
+videos
+captures
+
+# Local config / secrets — must NOT be baked into the image.
+.env
+.env.local
+.env.*.local
+
+# IDE / OS noise
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Docs and screenshots — runtime image doesn't need them.
+docs
+*.png
+*.jpg
+README.md
+
+# Already covered by the build context, but explicit reduces image size.
+**/node_modules

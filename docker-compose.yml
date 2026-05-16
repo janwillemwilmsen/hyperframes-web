@@ -1,0 +1,44 @@
+# HyperFrames Studio — single-port, self-contained.
+#
+# Quick start:
+#   1. cp .env.example .env  (then fill in HYPERFRAMES_WEB_SECRET + GEMINI_API_KEY)
+#   2. docker compose up --build
+#   3. open http://localhost:5173
+
+services:
+  hyperframes-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hyperframes-web
+    restart: unless-stopped
+    ports:
+      - "${PORT:-5173}:5173"
+    env_file:
+      - .env
+    environment:
+      # Override the dev-mode dual-port setup: in the container the Hono server
+      # binds directly to the public port, no Vite dev server is involved.
+      NODE_ENV: production
+      PORT: "5173"
+      HYPERFRAMES_API_PORT: "5173"
+    volumes:
+      # Project files live alongside the host repo — same path the dev mode
+      # uses, so switching between bare-metal `npm run dev` and Docker
+      # preserves all projects.
+      - ./videos:/app/videos
+      # Cache the chrome-headless-shell download and the npx cache so the
+      # second start is instant. Anonymous volumes survive container rebuilds.
+      - hyperframes-chrome-cache:/root/.cache/hyperframes
+      - hyperframes-npx-cache:/root/.npm
+    # The HyperFrames render pipeline launches chrome-headless-shell with its
+    # built-in --no-sandbox flag in non-tty environments; if you want the
+    # browser sandbox enabled, uncomment the cap_add and seccomp lines.
+    # cap_add:
+    #   - SYS_ADMIN
+    # security_opt:
+    #   - seccomp:unconfined
+
+volumes:
+  hyperframes-chrome-cache:
+  hyperframes-npx-cache:
